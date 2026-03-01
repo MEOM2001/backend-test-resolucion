@@ -1,0 +1,34 @@
+{
+  "name": "problem-solving-test-api",
+  "version": "1.0.0",
+  "description": "API RESTful para test de resolución de problemas",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "db:sync": "node scripts/syncDb.js",
+    "db:seed": "node scripts/seedDatabase.js",
+    "test": "jest tests/calculo.test.js"
+  },
+  "keywords": [
+    "problem-solving",
+    "test",
+    "api",
+    "rest"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "sequelize": "^6.28.0",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^2.0.20"
+  }
+}

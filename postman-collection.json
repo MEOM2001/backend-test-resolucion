@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "API Test de Resolución de Problemas",
+    "description": "Colección de endpoints para la API de Test de Resolución de Problemas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('token', jsonData.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Juan Pérez\",\"correo\":\"juan@example.com\",\"contrasena\":\"password123\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('token', jsonData.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"correo\":\"juan@example.com\",\"contrasena\":\"password123\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Preguntas",
+      "item": [
+        {
+          "name": "Get All Questions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/preguntas",
+              "host": ["{{base_url}}"],
+              "path": ["api", "preguntas"]
+            }
+          }
+        },
+        {
+          "name": "Get Question by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/preguntas/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "preguntas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "item": [
+        {
+          "name": "Submit Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"respuestas\":[{\"id_pregunta\":1,\"valor\":5},{\"id_pregunta\":2,\"valor\":4},{\"id_pregunta\":3,\"valor\":3},{\"id_pregunta\":4,\"valor\":5},{\"id_pregunta\":5,\"valor\":5},{\"id_pregunta\":6,\"valor\":4},{\"id_pregunta\":7,\"valor\":5},{\"id_pregunta\":8,\"valor\":4},{\"id_pregunta\":9,\"valor\":5},{\"id_pregunta\":10,\"valor\":5},{\"id_pregunta\":11,\"valor\":2},{\"id_pregunta\":12,\"valor\":2},{\"id_pregunta\":13,\"valor\":3},{\"id_pregunta\":14,\"valor\":2},{\"id_pregunta\":15,\"valor\":2},{\"id_pregunta\":16,\"valor\":3},{\"id_pregunta\":17,\"valor\":2},{\"id_pregunta\":18,\"valor\":2},{\"id_pregunta\":19,\"valor\":3},{\"id_pregunta\":20,\"valor\":2},{\"id_pregunta\":21,\"valor\":3},{\"id_pregunta\":22,\"valor\":3},{\"id_pregunta\":23,\"valor\":3},{\"id_pregunta\":24,\"valor\":4},{\"id_pregunta\":25,\"valor\":3},{\"id_pregunta\":26,\"valor\":3},{\"id_pregunta\":27,\"valor\":3},{\"id_pregunta\":28,\"valor\":4},{\"id_pregunta\":29,\"valor\":3},{\"id_pregunta\":30,\"valor\":3},{\"id_pregunta\":31,\"valor\":2},{\"id_pregunta\":32,\"valor\":3},{\"id_pregunta\":33,\"valor\":2},{\"id_pregunta\":34,\"valor\":2},{\"id_pregunta\":35,\"valor\":3},{\"id_pregunta\":36,\"valor\":2},{\"id_pregunta\":37,\"valor\":2}]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/test/submit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "test", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Get User Results",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/test/resultados/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "test", "resultados", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Result by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/test/resultado/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "test", "resultado", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
